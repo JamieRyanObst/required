@@ -1,0 +1,32 @@
+{
+  "title": "Untitled Project",
+  "description": "",
+  "head": "<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />",
+  "htmlAttrs": "lang=\"en\" class=\"\"",
+  "tags": [],
+  "activeEditor": "markup",
+  "markup": {
+    "language": "html",
+    "content": "# Using flask to make an api\n# import necessary libraries and functions\nfrom flask import Flask, jsonify, request\n\n# creating a Flask app\napp = Flask(__name__)\n\n# on the terminal type: curl http://127.0.0.1:5000/\n# returns hello world when we use GET.\n# returns the data that we send when we use POST.\n@app.route('/', methods = ['GET', 'POST'])\ndef home():\n    if(request.method == 'GET'):\n\n        data = \"hello world\"\n        return jsonify({'data': data})\n\n\n# A simple function to calculate the square of a number\n# the number to be squared is sent in the URL when we use GET\n# on the terminal type: curl http://127.0.0.1:5000 / home / 10\n# this returns 100 (square of 10)\n@app.route('/home/<int:num>', methods = ['GET'])\ndef disp(num):\n\n    return jsonify({'data': num**2})\n\n\n# driver function\nif __name__ == '__main__':\n\n    app.run(debug = True)\n  true\n  # Using flask to make an api # import necessary libraries and functions from flask import Flask, jsonify, request # creating a Flask app app = Flask(__name__) # on the terminal type: curl http://127.0.0.1:5000/ # returns hello world when we use GET. # returns the data that we send when we use POST. @app.route('/', methods = ['GET', 'POST']) def home(): if(request.method == 'GET'): data = \"hello world\" return jsonify({'data': data}) # A simple function to calculate the square of a number # the number to be squared is sent in the URL when we use GET # on the terminal type: curl http://127.0.0.1:5000 / home / 10 # this returns 100 (square of 10) @app.route('/home/', methods = ['GET']) def disp(num): return jsonify({'data': num**2}) # driver function if __name__ == '__main__': app.run(debug = True) true\n  "
+  },
+  "style": {
+    "language": "css",
+    "content": ""
+  },
+  "script": {
+    "language": "javascript",
+    "content": ""
+  },
+  "stylesheets": [],
+  "scripts": [],
+  "cssPreset": "",
+  "processors": [],
+  "customSettings": {},
+  "imports": {},
+  "types": {},
+  "tests": {
+    "language": "typescript",
+    "content": ""
+  },
+  "version": "46"
+}
